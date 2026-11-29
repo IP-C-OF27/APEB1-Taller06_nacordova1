@@ -19,28 +19,57 @@ Nombre 5	           12	                     $2	                $24
 public class Ejercicio04_NóminaEmp {
     public static void main(String[] args) {
         Scanner tcl = new Scanner(System.in);
-        String nombre;
-        int diasTrabajados;
-        double costoDía;
-        double cantidadCancelar;
-        for(int contCiclo = 1; contCiclo <= 5; contCiclo++){
-            System.out.print("Nombre del empleado" + contCiclo + ":");
-            nombre = tcl.nextLine();
-            System.out.print("Dias trabajados: ");
-            diasTrabajados = tcl.nextInt();
-            System.out.print("Costo del dia: $");
-            costoDía = tcl.nextDouble();
-            cantidadCancelar = diasTrabajados*costoDía;
-            System.out.println("NOMBRE: " + nombre);
-            System.out.println("NUMERO DE DÍAS TRABAJADOS: " + diasTrabajados);
-            System.out.println("COSTO DEL DÍA: $" + costoDía);
-            System.out.println("CANTIDAD A CANCELAR: $" + cantidadCancelar);
-            System.out.println("-----------------------------");
-            
+        String nombres;
+        int dias;
+        double costos;
+        double pagos; 
+        String reporte = "NOMBRE\tDIAS TRABAJADOS\tCOSTO DEL DIA\tCANTIDAD A CANCELAR\n";
+        for (int contCiclo = 1; contCiclo <= 5; contCiclo++){
+            System.out.println("Empleado " + contCiclo);
+            System.out.print("Nombre: ");
+            nombres = tcl.nextLine();
+            System.out.print("Dias Trabajados: ");
+            dias = tcl.nextInt();
+            System.out.print("Costo del dia: ");
+            costos = tcl.nextDouble();
+            tcl.nextLine();
+            pagos = dias * costos;
+            reporte = reporte + nombres + "\t" + dias + "\t\t$" + costos + "\t\t$" + pagos + "\n";
         }
+        System.out.println("");
+        System.out.println(reporte);
     }
 }
 /***
  * EVIDENCIA DEL RUN:
- * Pegue aquí la evidencia de la ejecución del .java
+ * run:
+Empleado 1
+Nombre: Niko
+Dias Trabajados: 5
+Costo del dia: 10
+Empleado 2
+Nombre: Mateo
+Dias Trabajados: 4
+Costo del dia: 10
+Empleado 3
+Nombre: Julio
+Dias Trabajados: 3
+Costo del dia: 10
+Empleado 4
+Nombre: Zambo
+Dias Trabajados: 5
+Costo del dia: 10
+Empleado 5
+Nombre: Lola
+Dias Trabajados: 4
+Costo del dia: 10
+
+NOMBRE	DIAS TRABAJADOS	COSTO DEL DIA	CANTIDAD A CANCELAR
+Niko	5		$10.0		$50.0
+Mateo	4		$10.0		$40.0
+Julio	3		$10.0		$30.0
+Zambo	5		$10.0		$50.0
+Lola	4		$10.0		$40.0
+
+BUILD SUCCESSFUL (total time: 39 seconds)
  */
